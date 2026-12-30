@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31T02:05:00+08:00",
+  "note": "开发测试用直播源。仅用于验证 M3U/TXT 解析、分组与过滤。",
+  "subscriptions": [
+    {
+      "id": "iptv-org-cn",
+      "name": "iptv-org 中国频道（M3U）",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "enabled": true,
+      "note": "公共 M3U 列表，实测可访问；仅作直播解析与分组测试。"
+    }
+  ],
+  "channels": []
+}
