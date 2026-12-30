@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "name": "tv-app-sources",
+  "updatedAt": "2026-12-31T02:05:00+08:00",
+  "note": "电视 App 的源配置仓库（开发测试用）。只保存源地址与过滤词表，不内置、不托管任何影视内容。",
+  "sources": {
+    "live": {
+      "file": "sources/live.json",
+      "enabled": true
+    },
+    "vod": {
+      "file": "sources/vod.json",
+      "enabled": true
+    }
+  },
+  "filters": {
+    "adult": {
+      "file": "filters/adult.txt",
+      "mode": "silent"
+    },
+    "gambling": {
+      "file": "filters/gambling.txt",
+      "mode": "silent"
+    },
+    "shopping": {
+      "file": "filters/shopping.txt",
+      "mode": "silent"
+    },
+    "music": {
+      "file": "filters/music.txt",
+      "mode": "silent"
+    }
+  },
+  "rules": {
+    "version": 1,
+    "dir": "rules/"
+  },
+  "liveGroups": [
+    {
+      "id": "cctv",
+      "name": "央视频道",
+      "match": [
+        "CCTV",
+        "央视",
+        "CGTN"
+      ]
+    },
+    {
+      "id": "satellite",
+      "name": "卫视频道",
+      "match": [
+        "卫视"
+      ]
+    },
+    {
+      "id": "local",
+      "name": "地方频道",
+      "match": [
+        "本地",
+        "地方"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "match": []
+    }
+  ]
+}
