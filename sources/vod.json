@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31T02:05:00+08:00",
+  "note": "开发测试用点播源。仅用于验证多仓/单仓解析与播放链路，不代表内容长期可用。",
+  "houses": [
+    {
+      "id": "duo-multi",
+      "name": "多仓测试（duo.json）",
+      "type": "multi",
+      "url": "https://cyuan.netlify.app/tvbox/duo.json",
+      "enabled": true,
+      "note": "实测 HTTP 200，共 58 条子源；子源多为不稳定线路，测试时按单源超时处理。"
+    }
+  ],
+  "sites": [
+    {
+      "id": "liucn-single",
+      "name": "单仓测试（m.json）",
+      "type": "single",
+      "url": "https://raw.liucn.cc/box/m.json",
+      "enabled": true,
+      "note": "实测 HTTP 200，约 50KB；含 type=1 CMS 接口与 type=3 爬虫站点，以及 lives/parses 字段。"
+    }
+  ]
+}
