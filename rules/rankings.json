@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02T12:45:00+08:00",
+  "note": "热门榜规则：从大厂公开榜单抓取标题，匹配本 App 已启用的点播源；匹配到的才作为可播卡片显示。包括但不限于爱奇艺、腾讯视频，可按同样结构追加平台。接口均为第三方非官方公开接口，随时可能变更或失效；抓取失败或规则失效时 App 静默隐藏热门行，不显示错误、不阻塞首页。",
+  "cacheMinutes": 180,
+  "match": {
+    "strategy": "title",
+    "note": "用榜单条目的标题在已启用点播源中搜索匹配；匹配成功才可播，未匹配不显示为可播卡片。"
+  },
+  "platforms": [
+    {
+      "id": "tencent",
+      "name": "腾讯视频",
+      "enabled": true,
+      "verifiedAt": "2027-01-02",
+      "request": {
+        "method": "POST",
+        "url": "https://pbaccess.video.qq.com/trpc.universal_backend_service.page_server_rpc.PageServer/GetPageData",
+        "query": {
+          "video_appid": "1000005",
+          "vplatform": "2",
+          "vversion_name": "8.9.10",
+          "new_mark_label_enabled": "1"
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "Origin": "https://v.qq.com",
+          "Referer": "https://v.qq.com/",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        },
+        "body": {
+          "page_params": {
+            "channel_id": "{channelId}",
+            "filter_params": "sort=75&attr=-1&itype=-1&ipay=-1&iarea=-1&iyear=-1",
+            "page_type": "channel_operation",
+            "page_id": "channel_list_second_page"
+          }
+        }
+      },
+      "categories": [
+        { "id": "tv", "name": "电视剧", "channelId": "100113" },
+        { "id": "movie", "name": "电影", "channelId": "100173" },
+        { "id": "variety", "name": "综艺", "channelId": "100109" },
+        { "id": "anime", "name": "动漫", "channelId": "100119" },
+        { "id": "documentary", "name": "纪录片", "channelId": "100105" },
+        { "id": "kids", "name": "少儿", "channelId": "100150" },
+        { "id": "short", "name": "短剧", "channelId": "110755" }
+      ],
+      "parse": {
+        "items": "data.module_list_datas[].module_datas[].item_data_lists.item_datas[].item_params",
+        "id": "cid",
+        "title": ["title", "mz_title"],
+        "poster": "new_pic_vt",
+        "backdrop": "new_pic_hz",
+        "description": "second_title",
+        "extra": ["timelong", "main_genre", "area_name"],
+        "year": "year",
+        "rating": "uni_imgtag.tag_4.text",
+        "genres": "main_genre",
+        "area": "area_name",
+        "actors": "leading_actor",
+        "hasNext": "data.has_next_page",
+        "nextContext": "data.next_page_context"
+      },
+      "linkTemplate": "https://v.qq.com/x/cover/{id}.html"
+    },
+    {
+      "id": "iqiyi",
+      "name": "爱奇艺",
+      "enabled": true,
+      "verifiedAt": "2027-01-02",
+      "request": {
+        "method": "GET",
+        "url": "https://pub.m.iqiyi.com/h5/main/recVideos/lib/",
+        "query": {
+          "page_id": "1",
+          "mode": "11",
+          "channel_id": "{channelId}",
+          "ret_num": "30",
+          "pos": "1",
+          "type": "list",
+          "post": "list",
+          "from": "mobile_videolib",
+          "is_unified_interface": "1",
+          "version": "1.0.1",
+          "play_platform": "H5_QIYI"
+        },
+        "headers": {
+          "Referer": "https://m.iqiyi.com/",
+          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        }
+      },
+      "modes": {
+        "hot": "11",
+        "new": "4"
+      },
+      "categories": [
+        { "id": "movie", "name": "电影", "channelId": "1" },
+        { "id": "tv", "name": "电视剧", "channelId": "2" },
+        { "id": "documentary", "name": "纪录片", "channelId": "3" },
+        { "id": "anime", "name": "动漫", "channelId": "4" },
+        { "id": "variety", "name": "综艺", "channelId": "6" },
+        { "id": "kids", "name": "少儿", "channelId": "15" },
+        { "id": "short", "name": "短剧", "channelId": "37" }
+      ],
+      "parse": {
+        "items": "data.videos[]",
+        "id": ["albumId", "qipuId", "id"],
+        "title": ["albumName", "shortTitle"],
+        "poster": ["albumImageUrl", "qualityImageUrl", "imageUrl"],
+        "backdrop": ["qualityImageUrl", "imageUrl"],
+        "description": ["desc", "kvs.featureSubTitle"],
+        "year": "year",
+        "rating": "snsScore",
+        "genres": "tags",
+        "actors": "mainActors",
+        "link": ["kvs.featurePageUrl", "pageUrl"],
+        "hasNext": "items.size >= 30"
+      },
+      "linkTemplate": "{link}"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "youku",
+      "name": "优酷",
+      "enabled": false,
+      "note": "参考实现：acs.youku.com 的 mtop.youku.columbus.home.query，需 MD5 签名与 cookie；未实测，验证后再启用。"
+    },
+    {
+      "id": "mgtv",
+      "name": "芒果TV",
+      "enabled": false,
+      "note": "参考实现：pianku.api.mgtv.com/rider/list/pcweb/v3；未实测，验证后再启用。"
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "enabled": false,
+      "note": "参考实现：api.bilibili.com 的排行榜接口，部分需 WBI 签名；未实测。"
+    },
+    {
+      "id": "douban",
+      "name": "豆瓣",
+      "enabled": false,
+      "note": "参考实现：movie.douban.com/j/search_subjects 或榜单页面解析；未实测。"
+    }
+  ]
+}

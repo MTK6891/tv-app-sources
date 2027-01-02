@@ -32,8 +32,9 @@
     }
   },
   "rules": {
-    "version": 1,
-    "dir": "rules/"
+    "version": 2,
+    "dir": "rules/",
+    "rankings": "rules/rankings.json"
   },
   "liveGroups": [
     {

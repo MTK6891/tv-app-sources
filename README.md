@@ -12,7 +12,7 @@
 - `filters/gambling.txt`：博彩广告过滤词
 - `filters/shopping.txt`：购物台/广告台过滤词
 - `filters/music.txt`：音乐/戏曲类过滤词
-- `rules/`：网站采集规则目录（默认空）
+- `rules/`：网站采集规则目录（默认空），以及热门榜规则 `rankings.json`
 
 ## 当前测试源（2026-12-31 实测）
 
